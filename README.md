@@ -53,6 +53,7 @@
     - [Setting Up Webhooks](#setting-up-webhooks)
 - [Roadmap](#roadmap)
 - [Contributing](#contributing)
+  - [Workflow actions](#workflow-actions)
 - [License](#license)
 - [Contact](#contact)
   - [Links](#links)
@@ -412,6 +413,10 @@ Don't forget to give the project a star! Thanks again!
 3. Commit your Changes (`git commit -m '[package] short description'`)
 4. Push to the Branch (`git push origin package/short-description`)
 5. Open a Pull Request
+
+### Workflow actions
+
+The actions used by the workflows are locked in `.github/workflows/actions.lock`, [GitHub's workflow dependency lockfile](https://docs.github.com/en/actions/how-tos/secure-your-work/lock-workflow-dependencies). If you add or change a `uses:` line, install the GitHub CLI extension once with `gh extension install github/gh-actions-lock`, run `gh actions-lock` at the repository root, and commit the updated lockfile with your change.
 
 <p align="right">(<a href="#readme-top">back to top</a>)</p>
 
