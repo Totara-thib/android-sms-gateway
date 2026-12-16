@@ -34,17 +34,17 @@ jobs:
       pull-requests: write
     steps:
       - name: Download release artifacts
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@v4.3.0
         with:
           name: release-artifacts
 
       - name: Download insecure artifacts
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@v4.3.0
         with:
           name: insecure-artifacts
 
       - name: Upload to S3
-        uses: capcom6/upload-s3-action@master
+        uses: capcom6/upload-s3-action@v2.0.0
         env:
           AWS_REGION: ${{ secrets.AWS_REGION }}
         with:
@@ -60,7 +60,7 @@ jobs:
           destination_dir: apk/${{ github.event.pull_request.head.sha }}
 
       - name: Find Comment
-        uses: peter-evans/find-comment@v3
+        uses: peter-evans/find-comment@v3.1.0
         id: fc
         with:
           issue-number: ${{ github.event.pull_request.number }}
@@ -68,7 +68,7 @@ jobs:
           body-includes: Pull request artifacts
 
       - name: Create or update comment
-        uses: peter-evans/create-or-update-comment@v4
+        uses: peter-evans/create-or-update-comment@v4.0.0
         with:
           comment-id: ${{ steps.fc.outputs.comment-id }}
           issue-number: ${{ github.event.pull_request.number }}

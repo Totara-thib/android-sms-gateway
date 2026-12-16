@@ -30,14 +30,14 @@ jobs:
       # action-gh-release creates the release and uploads the APKs and bundles
       contents: write
     steps:
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v4.3.0
         with:
           name: release-artifacts
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v4.3.0
         with:
           name: insecure-artifacts
       - name: Create Github Release
-        uses: softprops/action-gh-release@v3
+        uses: softprops/action-gh-release@v3.0.6
         with:
           generate_release_notes: true
           prerelease: true

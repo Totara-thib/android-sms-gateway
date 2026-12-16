@@ -12,7 +12,7 @@ jobs:
     steps:
       # step 1: checkout repository code
       - name: Checkout code into workspace directory
-        uses: actions/checkout@v4
+        uses: actions/checkout@v4.4.0
         with:
           persist-credentials: false
 

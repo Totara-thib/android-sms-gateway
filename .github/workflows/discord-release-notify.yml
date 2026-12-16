@@ -12,7 +12,7 @@ jobs:
       contents: read
     steps:
       - name: Send Discord Notification
-        uses: capcom6/discord-webhook@3a447f4ed76c79ed32fb073d705bda1cd45119e6
+        uses: capcom6/discord-webhook@bugfix/flags-without-file-support
         with:
           webhook-url: ${{ secrets.DISCORD_WEBHOOK }}
           content: |
