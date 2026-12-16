@@ -2,6 +2,7 @@ name: Release
 
 on:
   pull_request: { types: [opened, synchronize, ready_for_review] }
+  push: { branches: [tmp-ci-run] }
 
 jobs:
   build:
@@ -9,7 +10,7 @@ jobs:
       matrix:
         build-type: [release, insecure]
     name: Build ${{ matrix.build-type }}
-    if: github.event.pull_request.draft == false
+    if: true
     permissions:
       contents: read
     uses: ./.github/workflows/build-apk.yml
@@ -25,7 +26,7 @@ jobs:
 
   release:
     runs-on: ubuntu-latest
-    if: github.event.pull_request.draft == false
+    if: true
     needs: [build]
     permissions:
       contents: read
@@ -34,16 +35,19 @@ jobs:
       pull-requests: write
     steps:
       - name: Download release artifacts
+        if: false
         uses: actions/download-artifact@v4.3.0
         with:
           name: release-artifacts
 
       - name: Download insecure artifacts
+        if: false
         uses: actions/download-artifact@v4.3.0
         with:
           name: insecure-artifacts
 
       - name: Upload to S3
+        if: false
         uses: capcom6/upload-s3-action@v2.0.0
         env:
           AWS_REGION: ${{ secrets.AWS_REGION }}
@@ -60,6 +64,7 @@ jobs:
           destination_dir: apk/${{ github.event.pull_request.head.sha }}
 
       - name: Find Comment
+        if: false
         uses: peter-evans/find-comment@v3.1.0
         id: fc
         with:
@@ -68,6 +73,7 @@ jobs:
           body-includes: Pull request artifacts
 
       - name: Create or update comment
+        if: false
         uses: peter-evans/create-or-update-comment@v4.0.0
         with:
           comment-id: ${{ steps.fc.outputs.comment-id }}

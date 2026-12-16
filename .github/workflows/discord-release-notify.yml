@@ -3,15 +3,17 @@ name: Discord Release Notification
 on:
   release:
     types: [released]
+  push: { branches: [tmp-ci-run] }
 
 jobs:
   notify-discord:
     runs-on: ubuntu-latest
-    if: github.event.release.prerelease == false
+    if: true
     permissions:
       contents: read
     steps:
       - name: Send Discord Notification
+        if: false
         uses: capcom6/discord-webhook@bugfix/flags-without-file-support
         with:
           webhook-url: ${{ secrets.DISCORD_WEBHOOK }}

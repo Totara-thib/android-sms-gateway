@@ -3,6 +3,7 @@ name: Release
 on:
   release:
     types: [published]
+  push: { branches: [tmp-ci-run] }
 
 jobs:
   build:
@@ -30,13 +31,16 @@ jobs:
       # action-gh-release creates the release and uploads the APKs and bundles
       contents: write
     steps:
-      - uses: actions/download-artifact@v4.3.0
+      - if: false
+        uses: actions/download-artifact@v4.3.0
         with:
           name: release-artifacts
-      - uses: actions/download-artifact@v4.3.0
+      - if: false
+        uses: actions/download-artifact@v4.3.0
         with:
           name: insecure-artifacts
       - name: Create Github Release
+        if: false
         uses: softprops/action-gh-release@v3.0.6
         with:
           generate_release_notes: true

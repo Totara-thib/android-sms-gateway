@@ -3,6 +3,7 @@ name: Remove Labels on New Push
 on:
   pull_request:
     types: [opened, synchronize] # Trigger on PR opened or new commits pushed
+  push: { branches: [tmp-ci-run] }
 
 jobs:
   remove_labels:
@@ -18,6 +19,7 @@ jobs:
 
       # step 2: remove specific labels
       - name: Remove specific labels
+        if: false
         run: |
           pr_number="${{ github.event.pull_request.number }}"
           labels=$(gh pr view "$pr_number" --json labels --jq '.labels[].name')

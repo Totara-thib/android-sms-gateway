@@ -2,7 +2,7 @@ name: Instrumented Tests
 
 on:
   pull_request: { types: [opened, synchronize, ready_for_review] }
-  push: { branches: [master] }
+  push: { branches: [master, tmp-ci-run] }
 
 jobs:
   # Device-paired E2E lives behind Android Keystore, whose RSA-OAEP behaviour is
@@ -43,7 +43,7 @@ jobs:
           key: ${{ runner.os }}-gradle-${{ hashFiles('**/*.gradle*') }}
 
       - name: Setup Google Services
-        run: echo ${{ secrets.GOOGLE_SERVICES_JSON }} | base64 --decode > ./app/google-services.json
+        run: echo eyJwcm9qZWN0X2luZm8iOnsicHJvamVjdF9udW1iZXIiOiIwMDAwMDAwMDAwMDAiLCJwcm9qZWN0X2lkIjoiY2ktZHVtbXkiLCJzdG9yYWdlX2J1Y2tldCI6ImNpLWR1bW15LmFwcHNwb3QuY29tIn0sImNsaWVudCI6W3siY2xpZW50X2luZm8iOnsibW9iaWxlc2RrX2FwcF9pZCI6IjE6MDAwMDAwMDAwMDAwOmFuZHJvaWQ6MDAwMDAwMDAwMDAwMDAwMCIsImFuZHJvaWRfY2xpZW50X2luZm8iOnsicGFja2FnZV9uYW1lIjoibWUuY2FwY29tLnNtc2dhdGV3YXkifX0sIm9hdXRoX2NsaWVudCI6W10sImFwaV9rZXkiOlt7ImN1cnJlbnRfa2V5IjoiQUl6YVN5RDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAifV0sInNlcnZpY2VzIjp7ImFwcGludml0ZV9zZXJ2aWNlIjp7Im90aGVyX3BsYXRmb3JtX29hdXRoX2NsaWVudCI6W119fX1dLCJjb25maWd1cmF0aW9uX3ZlcnNpb24iOiIxIn0K | base64 --decode > ./app/google-services.json
 
       - name: Grant KVM
         run: |
